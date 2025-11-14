@@ -41,7 +41,8 @@ The travel setup allows you to maintain your home IP address while traveling by 
 ├── README.md                          # This file
 ├── docs/
 │   ├── 01-debian-server-setup.md     # Debian server configuration
-│   ├── 02-travel-router-setup.md     # Travel router setup
+│   ├── 02-travel-router-setup.md     # Travel router setup (general)
+│   ├── gl-sft1200-setup-guide.md     # GL-SFT1200 specific guide
 │   └── 03-troubleshooting.md         # Common issues and solutions
 ├── configs/
 │   ├── home-server/
@@ -72,7 +73,8 @@ The travel setup allows you to maintain your home IP address while traveling by 
 
 2. **Configure Travel Router** (for travel use)
    ```bash
-   # Follow docs/02-travel-router-setup.md
+   # For GL-SFT1200 (Oasis): Follow docs/gl-sft1200-setup-guide.md
+   # For other routers: Follow docs/02-travel-router-setup.md
    ```
 
 3. **Test Connection**
