@@ -1,0 +1,39 @@
+[Interface]
+# Travel Router WireGuard Configuration
+# This configuration connects your travel router to your home server
+
+# Private key for the travel router (generate with: wg genkey)
+PrivateKey = <TRAVEL_ROUTER_PRIVATE_KEY>
+
+# VPN IP address for this router
+Address = 10.8.0.2/24
+
+# DNS servers to use (optional - can use home network DNS or public DNS)
+# Use home server: DNS = 10.8.0.1
+# Use Cloudflare: DNS = 1.1.1.1, 1.0.0.1
+# Use Google: DNS = 8.8.8.8, 8.8.4.4
+DNS = 1.1.1.1, 1.0.0.1
+
+[Peer]
+# Home Server Configuration
+# Public key of your home server (from server's wg genkey | wg pubkey)
+PublicKey = <HOME_SERVER_PUBLIC_KEY>
+
+# Your home's public IP or dynamic DNS hostname
+# Examples:
+#   Endpoint = 123.456.789.012:51820
+#   Endpoint = myhome.ddns.net:51820
+Endpoint = <HOME_PUBLIC_IP_OR_HOSTNAME>:51820
+
+# Route all traffic through the VPN (use home IP for everything)
+# For all traffic: AllowedIPs = 0.0.0.0/0, ::/0
+# For VPN traffic only: AllowedIPs = 10.8.0.0/24
+AllowedIPs = 0.0.0.0/0, ::/0
+
+# Keep connection alive (important when behind NAT at hotels/cafes)
+PersistentKeepalive = 25
+
+# Notes:
+# - Replace <HOME_PUBLIC_IP_OR_HOSTNAME> with your actual home IP or DDNS
+# - Port 51820 must be forwarded on your home router to the Debian server
+# - AllowedIPs = 0.0.0.0/0 routes ALL traffic through home (recommended for travel)
