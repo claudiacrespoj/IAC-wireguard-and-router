@@ -1,0 +1,39 @@
+[Interface]
+# Home Server WireGuard Configuration
+# This server acts as the WireGuard endpoint for your travel router
+
+# Private key for this server (generate with: wg genkey)
+PrivateKey = <SERVER_PRIVATE_KEY>
+
+# VPN IP address for this server
+Address = 10.8.0.1/24
+
+# WireGuard listen port (must be forwarded on home router)
+ListenPort = 51820
+
+# Commands to run when interface comes up
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PostUp = ip6tables -A FORWARD -i %i -j ACCEPT; ip6tables -A FORWARD -o %i -j ACCEPT; ip6tables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+
+# Commands to run when interface goes down
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+PostDown = ip6tables -D FORWARD -i %i -j ACCEPT; ip6tables -D FORWARD -o %i -j ACCEPT; ip6tables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+
+# Note: Replace 'eth0' above with your actual internet-facing interface name
+# Find it with: ip route | grep default
+
+[Peer]
+# Travel Router Configuration
+# Public key of your travel router (generate on router with: wg genkey | wg pubkey)
+PublicKey = <TRAVEL_ROUTER_PUBLIC_KEY>
+
+# IP address to assign to the travel router
+AllowedIPs = 10.8.0.2/32
+
+# Keep connection alive (useful when behind NAT)
+PersistentKeepalive = 25
+
+# Optional: Add more peers below for additional devices
+# [Peer]
+# PublicKey = <ANOTHER_DEVICE_PUBLIC_KEY>
+# AllowedIPs = 10.8.0.3/32

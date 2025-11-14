@@ -1,0 +1,29 @@
+# WireGuard private keys and sensitive data
+*.key
+keys/
+*.conf
+!*.conf.template
+!sysctl.conf
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment files
+.env
+.env.local
